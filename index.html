@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>ISTANBUL.EXE — Boğaz Gecesi</title>
+<style>
+:root{--gold:#ffbb64;--edge:4.2vw;--bottom:5.6vh;color:#fff8ef;background:#050b12;font:14px Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;touch-action:none;user-select:none}
+canvas,#veil,#loading{position:fixed;inset:0}canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}
+#veil{pointer-events:none;background:linear-gradient(0deg,#020610e0,transparent 28%,transparent 81%,#0409198a),radial-gradient(ellipse at center,transparent 52%,#01071436)}
+#hud{transition:opacity .35s;text-shadow:0 2px 10px #040c1e66}
+header,#caption,#promptDrive,#dial,#gps,#keys,#notice,#progress{position:fixed}
+header{top:5%;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:center}
+.brand{font:italic 1000 clamp(18px,1.62vw,32px)/1 Arial;letter-spacing:-1px;display:flex;align-items:center}
+.brand:before{content:"";width:1.15em;height:.78em;margin-right:.44em;transform:skew(-22deg);background:linear-gradient(90deg,#ffbb6444 23%,transparent 23% 34%,#ffbb6499 34% 58%,transparent 58% 69%,var(--gold) 69%)}
+em,.gold{color:var(--gold)}
+nav{display:flex;gap:9px;align-items:center}button{cursor:pointer;touch-action:none;color:#fff;border:1px solid #f3f4ff48;border-radius:50%;background:#040d1d59;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;transition:background .18s}
+button:hover,button:active,.active{color:var(--gold);border-color:var(--gold);background:#151c2a99}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+#caption{bottom:var(--bottom);left:var(--edge);transition:all .45s}
+.eyebrow,#promptDrive,#keys,#notice,#gps{font:700 11px/1.5 Arial;letter-spacing:2.1px;text-transform:uppercase}
+.eyebrow{color:var(--gold);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:32px;height:2px;background:currentColor}
+h1{font:italic 900 clamp(29px,3.5vw,78px)/1 Arial;letter-spacing:-.06em;margin:9px 0 12px}
+.route{color:#ecf3fa;font-size:13px;display:flex;align-items:center;gap:11px}.route i{display:inline-block;background:#f8f8f8aa;height:1px;width:37px;position:relative}
+.route i:after{content:"";position:absolute;right:0;width:6px;height:6px;top:-3px;transform:rotate(45deg);border-right:1px solid white;border-top:1px solid white}
+#promptDrive{display:flex;align-items:center;justify-content:center;left:50%;bottom:var(--bottom);transform:translateX(-50%);gap:12px;width:auto;border:0;background:none;border-radius:0;white-space:nowrap;color:#fff}
+ #rev{display:flex;gap:12px;align-items:center}kbd{font:bold 15px Arial;text-align:center;width:34px;padding:7px 0;color:#19130f;border-radius:5px;background:var(--gold);box-shadow:0 0 17px #ffb66360}
+#dial{right:calc(var(--edge) - 1.3vw);bottom:calc(var(--bottom) - 3.5vh);width:clamp(168px,16.7vw,296px);aspect-ratio:1.24;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#dial svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+#speed{font:bold italic clamp(54px,5.5vw,110px)/.98 Arial;letter-spacing:-.07em;margin-right:.07em}
+#readout{position:absolute;bottom:4.5%;font:700 10px monospace;letter-spacing:1px;color:#fbe9d0}
+#gear{font:italic bold 17px Arial;color:var(--gold)}
+#unit{font:700 10px Arial;letter-spacing:2px;color:#bcc9d6;padding:4px 0 13%}
+#gps{left:var(--edge);bottom:var(--bottom);display:none}
+#timer{font:italic bold clamp(28px,3.4vw,58px) Arial;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:6px 0}
+#progress{left:0;top:0;height:3px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#keys{bottom:var(--bottom);left:50%;transform:translateX(-50%);letter-spacing:1px;color:#c8d2dc;font-size:10px;display:none}
+#notice{top:19%;width:100%;text-align:center;text-shadow:0 2px 6px black}
+.moving #caption,.moving #promptDrive,.clean #hud{opacity:0;pointer-events:none;visibility:hidden}.moving #gps,.moving #keys{display:block}
+#loading{display:grid;place-content:center;justify-items:center;gap:20px;background:radial-gradient(#192536,#060b16);z-index:3}
+#loading i{height:2px;width:80px;background:var(--gold);animation:pulse 1s ease-in-out alternate infinite}
+@keyframes pulse{to{opacity:.2;transform:scaleX(.5)}}
+.ready #loading{display:none}
+#touch{display:none}
+dialog{width:min(380px,92vw);background:#071222ec;color:#e7edf3;border:1px solid #ffffff29;border-radius:16px;padding:28px;line-height:1.65;backdrop-filter:blur(16px)}
+dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--gold)}small{color:#b9c4d0}
+@media(pointer:coarse),(max-width:730px){
+ #touch{display:flex;position:fixed;bottom:3vh;justify-content:space-between;left:4vw;right:4vw}#touch button{width:56px;height:56px;background-color:#06122588;font-size:16px}#touch div{display:flex;gap:10px}
+ #promptDrive,.moving #keys{display:none}#caption,#gps{bottom:calc(6vh + 54px)}#dial{width:135px;bottom:calc(4vh + 52px)}#speed{font-size:44px}#gear{font-size:12px}#unit{font-size:8px}#readout{font-size:7px;bottom:2%}
+ header{top:3%}nav{gap:5px}nav button{width:32px;height:32px;padding:6px}#reset{display:none}h1{font-size:25px}.eyebrow,#gps{letter-spacing:1.3px;font-size:9px}.route{font-size:11px;gap:6px}.route i{width:14px}
+}
+@media(max-height:500px){#caption,#gps{bottom:85px}#dial{bottom:73px;width:112px}#speed{font-size:31px}#unit{padding-bottom:9px}#readout{display:none}#touch button{width:46px;height:46px}}
+.incar #caption,.incar #dial,.incar #keys,.incar #gps,.incar #promptDrive{display:none}
+#radioPanel{position:fixed;right:4.25%;top:calc(5% + 52px);width:min(328px,92vw);padding:19px;background:#07101df5;backdrop-filter:blur(18px);border:1px solid #ffffff42;border-radius:14px;z-index:5;font-size:13px;box-shadow:0 12px 50px #0007}
+#radioPanel a,#radioPanel button,#radioPanel label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;text-decoration:none}
+#radioPanel button,#radioPanel a{border-radius:7px;border:1px solid #ffffff26;width:100%;height:38px;padding:0 12px;text-align:left}
+#radioPanel a{color:#9eecbe;background:#13303085}
+#radioPanel input{accent-color:var(--gold);width:60%}
+#song{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700;font-size:16px;margin:11px 0 3px}
+#radioPanel small{font-size:11px}
+#radioPanel [hidden],#radioPanel[hidden]{display:none}
+.mapCredit{position:fixed;bottom:5px;left:8px;font-size:9px;color:#daddec9e;text-decoration:none}
+@media(max-width:540px){.brand{font-size:15px}nav{gap:3px}nav button{height:29px;width:29px}#radioPanel{max-height:62vh;overflow:auto}}
+@media(max-width:360px){nav #full{display:none}}
+</style>
+<meta name="description" content="Ortaköy’den Emirgan’a 6,4 km gece sürüşü. Klavyeyle veya dokunarak oyna.">
+<meta property="og:title" content="ISTANBUL.EXE — Boğaz Gecesi">
+<meta property="og:description" content="İstanbul’da yağmurlu bir gece. 6,4 km sahil yolu. En iyi süren kaç?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://monteferro.github.io/istanbul-exe/">
+<meta property="og:image" content="https://monteferro.github.io/istanbul-exe/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>#radioPanel #embedSong{display:none}#loading{background:linear-gradient(#06101c88,#06101cdb),url(cover.jpg) center/cover}</style>
+</head><body>
+<div id="veil"></div>
+<div id="hud">
+<header><div class="brand">ISTANBUL<em>.EXE</em></div>
+<nav>
+<button id="radio" aria-label="Müzik" title="Müzik (B)"><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
+<button id="audio" title="Motor sesi (M)" aria-label="Motor sesi"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button type="button" id="cockpit" title="Kokpit (K)" aria-label="Kokpit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 10q9-3 18 0M5 12l5 2 1 7m2 0 1-7 5-2"/></svg></button>
+<button id="camera" title="Kamera (C)" aria-label="Kamera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="reset" title="Başa dön (R)" aria-label="Başa dön"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="full" title="Tam ekran (F)" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="info" title="Kontroller" aria-label="Kontroller"><svg viewBox="0 0 24 24"><path d="M12 11v7m0-12v1" stroke-width="2.4"/></svg></button>
+</nav></header>
+<section id="radioPanel" hidden>
+<div class="eyebrow">Boğaz FM</div>
+<div id="song">Kıyı Frekansı</div>
+<small id="songType">Orijinal synthwave · Çevrimdışı</small>
+<button id="playSong">Çal</button>
+<label>Müzik<input aria-label="Müzik düzeyi" id="musicVolume" type="range" min="0" max="100" value="47"></label>
+<label>Motor<input aria-label="Motor düzeyi" id="engineVolume" type="range" min="0" max="100" value="64"></label>
+<a id="nightcall" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0U0ldCRmgCqhVvD6ksG63j?utm_source=openai&amp;utm_medium=chatgpt&amp;go=1&amp;nap_web=1">Kavinsky · Nightcall <span>Spotify ↗</span></a>
+<button id="selectSong">Cihazdan şarkı seç <span>＋</span></button>
+<button id="embedSong" hidden>Şarkıyı oyuna göm ve indir <span>↓</span></button>
+<button id="defaultSong" hidden>Kıyı Frekansı’na dön</button>
+</section>
+<a class="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</a>
+<div id="caption"><div class="eyebrow">04 &nbsp; / &nbsp; BOSPHORUS GT</div><h1>Boğaz Gecesi</h1><div class="route">Ortaköy <i></i> Emirgan &nbsp; · &nbsp; 6,4 km</div></div>
+<button id="promptDrive"><kbd>W</kbd> Başla &nbsp; <span id="rev"><kbd>V</kbd> Gaz ver</span></button>
+<div id="gps"><div class="eyebrow" id="area">Ortaköy</div><div id="timer">00:00.00</div><span id="distance"></span></div>
+<div id="keys">A D &nbsp; Yön &nbsp; · &nbsp; S &nbsp; Fren &nbsp; · &nbsp; K &nbsp; Kokpit &nbsp; · &nbsp; C &nbsp; Kamera &nbsp; · &nbsp; H &nbsp; Gizle</div>
+<div id="dial"><svg id="scale" viewBox="0 0 248 200"></svg><div id="gear">N</div><div id="speed">0</div><div id="unit">KM/H</div><div id="readout"></div></div>
+<div id="progress"></div><div id="notice"></div>
+<div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
+</div>
+<dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
+<p>WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
+<p><b>B</b> Müzik &nbsp; · &nbsp; <b>K</b> Kokpit &nbsp; · &nbsp; <b>C</b> Kamera &nbsp; · &nbsp; <b>H</b> Arayüz &nbsp; · &nbsp; <b>M</b> Motor sesi<br><b>F</b> Tam ekran &nbsp; · &nbsp; <b>R</b> Yeniden başlat<br><b>V</b> Dururken gaz ver. Oyun kolunda sol çubukla yön ver, sağ tetikle hızlan, sol tetikle frenle.<br>Ses ilk gazda açılır. M ile kapatabilirsin.<br>Dururken kamerayı sürükleyebilirsin.</p>
+<button style="width:auto;border-radius:7px;padding:9px" id="restart">Başa dön</button>
+<small>Ölçeklenmiş sahil rotası<br><a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · © OpenMapTiles · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">ODbL</a><br>Tilezen · Copernicus EU-DEM · NASA SRTM<br>Ferrari 458 Italia · <a href="https://threejs.org/examples/webgl_materials_car.html" target="_blank" rel="noopener">vicent091036</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>Malzeme, ışık ve plaka uyarlaması<br>Asphalt 02 · Rob Tuytel / Poly Haven<br>Goodwood 2010 · Edvvc · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ferrari_458_Italia.ogg">458 Italia</a> + <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ferrari_F430_(2010).ogg">F430 GT</a><br><a target="_blank" rel="noopener" href="https://github.com/ssabeeth/v8-engine-explorer">ssabeeth</a> ses döngüleri ve uyarlanan motor sesi <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></dialog>
+<div id="loading"><div class="brand">ISTANBUL<em>.EXE</em></div><i></i><small id="loadtext">Boğaz Gecesi</small></div>
+<!-- The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+--------------------------------------------------------------------------------
+Files: docs/assets/js/ASCIIMathML.js
+
+Copyright (c) 2014 Peter Jipsen and other ASCIIMathML.js contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+Files: docs/assets/css/pygments/*
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>
+
+# Istanbul Bosphorus GT
+Kıyı Frekansı - original synthwave loop composed for this game. See score.py.
+The Spotify link opens an external track. No Spotify recording is bundled.
+The map data in city.json is a scaled adaptation of OpenFreeMap vector tiles (20261122_124456_pt) at zoom 14, © OpenMapTiles https://openmaptiles.org/ © OpenStreetMap contributors https://www.openstreetmap.org/copyright. The adapted database is available under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ and embedded in this game.
+Terrain sampled from Tilezen / Mapzen Terrarium zoom 12 https://registry.opendata.aws/terrain-tiles/ . Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global elevation data courtesy of NASA, NGA and USGS (SRTM). https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+The Emirgan extension reuses mirrored terrain and shoreline buildings.
+Coordinates, heights, scenery and traffic layout have been adapted to the course. Not for navigation.
+
+Motor recordings by Edvvc (Ed Pond), Goodwood Festival of Speed 2010.
+- Ferrari 458 Italia https://commons.wikimedia.org/wiki/File:Ferrari_458_Italia.ogg
+- Ferrari F430 (2010), F430 GT https://commons.wikimedia.org/wiki/File:Ferrari_F430_(2010).ogg
+
+Loops by ssabeeth, trimmed, pitch-flattened, looped and level matched: https://github.com/ssabeeth/v8-engine-explorer/blob/4601476f37405df3daa03cb8607fbeaf808073f6/src/42_samples.js
+This version layers, pitch-shifts, filters and spatializes those loops. The recordings, loops, adapted audio and synchronized video are shared under CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+Ferrari 458 Italia mesh by vicent091036 from https://threejs.org/examples/webgl_materials_car.html CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ (paint, materials, lighting, plate and motion adapted).
+Asphalt 02 by Rob Tuytel via Poly Haven (CC0). See ../night/art.md for the scene art.
+Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and node v4/capture.cjs to check behavior.
+ -->
+<script type="application/json" id="soundtrack">null</script>
+<script id="game" src="drive.js" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
