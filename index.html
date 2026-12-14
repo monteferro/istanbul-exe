@@ -82,7 +82,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>#radioPanel #embedSong{display:none}#loading{background:linear-gradient(#06101c88,#06101cdb),url(cover.jpg) center/cover}</style>
-<link rel="stylesheet" href="menu.css?v=wheel1">
+<link rel="stylesheet" href="menu.css?v=arrows2">
 </head><body>
 <div id="veil"></div>
 <div id="hud">
@@ -127,17 +127,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
  <div id="delta" hidden><span></span><b></b></div>
  <div id="combo" hidden><span></span><b></b></div>
 </div>
-<div id="touch">
-<div id="wheel" role="slider" tabindex="0" aria-label="Direksiyon" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
-<svg viewBox="0 0 100 100" aria-hidden="true">
- <circle cx="50" cy="50" r="44" fill="#05102080" stroke="#07111dee" stroke-width="11"/>
- <circle cx="50" cy="50" r="44" stroke="#fff9" stroke-width="3"/>
- <path d="M7 43Q50 32 93 43L92 50Q58 52 55 93H45Q42 52 8 50Z" fill="#243140" stroke="#eee9"/>
- <circle cx="50" cy="49" r="13" fill="#08131f" stroke="currentColor"/>
- <path d="M44 6h12" stroke="currentColor" stroke-width="7"/>
- <path d="M44 52l3-6m2 6 3-6m2 6 3-6" stroke="currentColor" stroke-width="2.5"/>
-</svg>
-</div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
+<div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
 </div>
 <dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
 <p id="helpDrive">WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
@@ -469,8 +459,7 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <ol id="rankList"></ol>
  <small>Her temas +2 sn, her 100 makas puanı −0,2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="wheel.js?v=1"></script>
-<script src="menu.js?v=wheel1"></script>
+<script src="menu.js?v=arrows2"></script>
 <script src="ranks.js?v=makas1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=wheel1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=arrows2" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>

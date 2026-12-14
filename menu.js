@@ -15,7 +15,7 @@
   ['[data-name=pop]','Turkish Pop'],['#menuMusic h2','Pick your soundtrack'],['#menuBack','‹ Language'],
   ['#rankTitle','Fastest 10'],['#ranks .eyebrow','ORTAKÖY &nbsp; / &nbsp; EMİRGAN &nbsp; · &nbsp; 6.4 KM'],['#rankFinish','Join the leaderboard'],['#rankForm small','Your nickname and best time are visible to everyone.'],['#ranks>small','Each contact adds 2 s. Every 100 near-miss points takes 0.2 s off. Your best saved run from this browser is ranked.'],['#rankSend','Save'],
  ]
- const ENT=[['#wheel','aria-label','Steering wheel'],['#raceClock','aria-label','Race time including penalties'],['#rankName','placeholder','Nickname'],['#rankName','aria-label','Nickname'],['#rankClose','aria-label','Close']]
+ const ENT=[['#raceClock','aria-label','Race time including penalties'],['#rankName','placeholder','Nickname'],['#rankName','aria-label','Nickname'],['#rankClose','aria-label','Close']]
  for(const [id,label] of Object.entries({rankOpen:'Leaderboard',radio:'Music (B)',audio:'Engine sound (M)',cockpit:'Cockpit (K)',camera:'Camera (C)',reset:'Restart (R)',full:'Full screen (F)',info:'Controls',tubeClose:'Close YouTube',musicVolume:'Music volume',engineVolume:'Engine volume'}))
   for(const at of ['title','aria-label'])if($(id)?.hasAttribute(at))ENT.push(['#'+id,at,label])
  const items=[
