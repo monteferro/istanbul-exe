@@ -1,0 +1,22 @@
+#ranks{box-sizing:border-box;width:min(420px,94vw);max-height:88dvh;overflow:auto;touch-action:pan-y;padding:22px;background:#08121ff5;box-shadow:0 20px 80px #0009;font:14px/1.4 Arial,sans-serif}
+#ranks [hidden],#rankFinish[hidden],.clean #rankFinish,#rankStatus:empty,#rankMine:empty{display:none}
+#ranks .eyebrow{font-size:10px;color:var(--gold);letter-spacing:1.2px;margin-top:6px}
+#rankTitle{font-size:28px;font-style:italic;margin:6px 0 14px}
+#rankClose{font-size:23px;width:32px;height:32px}
+#rankForm{background:#ffffff09;border-radius:10px;padding:12px;margin-bottom:12px}
+#rankForm b,#rankMine{color:var(--gold)}
+.rankInputs{display:flex;margin:9px 0;gap:8px}
+#rankName{flex:1;width:0;background:#030912;color:white;border:1px solid #ffffff36;border-radius:6px;padding:9px;font-size:16px;user-select:text}
+#rankSend,#rankFinish{border:none;color:#180e08;background:var(--gold);width:auto;height:40px;border-radius:6px;padding:0 16px;font-size:14px;font-weight:bold}
+#rankFinish{position:fixed;z-index:2;left:50%;transform:translateX(-50%);top:27%;box-shadow:0 4px 24px #0009}
+#rankSend:disabled{opacity:.6}
+#rankList{padding:0;margin:10px 0;list-style:none;font-variant-numeric:tabular-nums}
+#rankList li{display:flex;gap:10px;align-items:center;border-top:1px solid #ffffff16;padding:8px 6px}
+#rankList span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#rankList i{width:20px;text-align:center;color:#a0b0c1;font-weight:bold}
+#rankList li:nth-child(-n+3) i{color:var(--gold)}
+#rankList .mine{background:#ffbb641a;color:var(--gold)}
+#rankStatus{color:#ebd6bb}
+#ranks small{font-size:12px}
+@media(max-width:410px){nav #full{display:none}}
+@media(max-width:350px){nav{gap:1px}nav button{width:26px;height:26px}.brand{font-size:13px}}
