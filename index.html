@@ -107,8 +107,8 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <small id="songType"></small>
 <button id="playSong">Çal</button>
 <div id="stations">
-<button type="button" data-station="0" data-src="music/vardiya.mp3" data-title="Gece Vardiyası" data-info="102 BPM" data-yt="tT7IQocIDPc" data-start="112" data-yt-title="Kavinsky · Nightcall" data-yt-info="Maceo Plex Remix · YouTube"><span data-name="synth">Synthwave</span><small>Kavinsky · Nightcall</small></button>
-<button type="button" data-station="1" data-src="music/kirmizi.mp3" data-title="Kırmızı Hat" data-info="126 BPM" data-yt="tLHa3sKqyBg" data-start="107" data-yt-title="Bengü · Ağla Kalbim" data-yt-info="Meltem Hayırlı &amp; Emrah Türken Remix · YouTube"><span data-name="pop">Türkçe Pop</span><small>Bengü · Ağla Kalbim</small></button>
+<button type="button" data-station="0" data-src="music/nightcall.mp3" data-title="Kavinsky · Nightcall" data-info="Maceo Plex 2013 Tribute Remix/Edit · 1:36"><span data-name="synth">Synthwave</span><small>Kavinsky · Nightcall</small></button>
+<button type="button" data-station="1" data-src="music/agla-kalbim.mp3" data-title="Bengü · Ağla Kalbim" data-info="Meltem Hayırlı &amp; Emrah Türken Remix · 1:44"><span data-name="pop">Türkçe Pop</span><small>Bengü · Ağla Kalbim</small></button>
 </div>
 <label><span id="musicLabel">Müzik</span><input aria-label="Müzik düzeyi" id="musicVolume" type="range" min="0" max="100" value="61"></label>
 <label><span id="engineLabel">Motor</span><input aria-label="Motor düzeyi" id="engineVolume" type="range" min="0" max="100" value="40"></label>
@@ -420,8 +420,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org>
 
 # Istanbul Bosphorus GT
-Boğaz FM · Gece Vardiyası, Kırmızı Hat - original instrumentals made for this game. See v4/mix/produce.py.
-The two remixes are streamed by YouTube's embedded player from the remixers' channels. No copy is bundled.
+Boğaz FM · Kavinsky — Nightcall (Maceo Plex 2013 Tribute Remix/Edit) · Bengü — Ağla Kalbim (Meltem Hayırlı & Emrah Türken Remix)
 The map data in city.json is a scaled adaptation of OpenFreeMap vector tiles (20261122_124456_pt) at zoom 14, © OpenMapTiles https://openmaptiles.org/ © OpenStreetMap contributors https://www.openstreetmap.org/copyright. The adapted database is available under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ and embedded in this game.
 Terrain sampled from Tilezen / Mapzen Terrarium zoom 12 https://registry.opendata.aws/terrain-tiles/ . Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global elevation data courtesy of NASA, NGA and USGS (SRTM). https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 The Emirgan extension reuses mirrored terrain and shoreline buildings.
@@ -454,7 +453,7 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <ol id="rankList"></ol>
  <small>Her temas +2 sn, her 100 makas puanı −0,2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="menu.js?v=makas1"></script>
+<script src="menu.js?v=radio2"></script>
 <script src="ranks.js?v=makas1"></script>
 <script type="application/json" id="soundtrack">null</script>
 <script id="game" src="drive.js?v=makas1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>

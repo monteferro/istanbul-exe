@@ -34,7 +34,7 @@
  menu.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{language(b.dataset.lang);window.refreshRadio?.();show(1)})
  menu.querySelectorAll('[data-pick]').forEach((b,i)=>{
   b.querySelector('small').textContent=stations[i].dataset.ytTitle||stations[i].dataset.title
-  b.onclick=()=>{menu.hidden=true;b.blur();api.station=i;window.pickStation?.(i)}
+  b.onclick=()=>{menu.hidden=true;b.blur();if(window.pickStation)window.pickStation(i,false);else try{localStorage.bogazStation=i}catch{}}
  })
  $('menuBack').onclick=()=>show(0)
  $('openMenu').onclick=()=>{window.pauseRadio?.();$('details').close();$('reset').click();show(0)}
