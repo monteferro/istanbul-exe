@@ -131,7 +131,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 </div>
 <dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
 <p id="helpDrive">WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
-<p id="helpPass"><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Makas puanı sıralama süreni değiştirmez.</p>
+<p id="helpPass"><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Her 100 puan sürenden 0,2 saniye siler.</p>
 <p id="helpGap"><b>Fark</b> · Yeşil eksi önde, kırmızı artı geride olduğunu gösterir. Liderin 100 metrelik ara süreleri yoksa kendi rekorunla kıyaslanırsın. İlk turda ≈ işareti tahmini lider temposunu gösterir. Finişte liderle gerçek farkı görürsün.</p>
 <p id="helpKeys"><b>B</b> Müzik &nbsp; · &nbsp; <b>K</b> Kokpit &nbsp; · &nbsp; <b>C</b> Kamera &nbsp; · &nbsp; <b>H</b> Arayüz &nbsp; · &nbsp; <b>M</b> Motor sesi<br><b>F</b> Tam ekran &nbsp; · &nbsp; <b>R</b> Yeniden başlat<br><b>V</b> Dururken gaz ver. Oyun kolunda sol çubukla yön ver, sağ tetikle hızlan, sol tetikle frenle.<br>Ses ilk gazda açılır. M ile kapatabilirsin.<br>Dururken kamerayı sürükleyebilirsin.</p>
 <button style="width:auto;border-radius:7px;padding:9px" id="restart">Başa dön</button> <button style="width:auto;border-radius:7px;padding:9px;margin-right:8px" id="openMenu">Dil ve müzik</button>
@@ -452,9 +452,9 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <p id="rankStatus" role="status"></p>
  <div id="rankMine"></div>
  <ol id="rankList"></ol>
- <small>Her temas +2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
+ <small>Her temas +2 sn, her 100 makas puanı −0,2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="menu.js?v=yt1"></script>
-<script src="ranks.js?v=menu1"></script>
+<script src="menu.js?v=makas1"></script>
+<script src="ranks.js?v=makas1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=yt1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=makas1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>

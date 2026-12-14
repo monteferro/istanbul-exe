@@ -32,7 +32,7 @@
  async function open(){
   const seq=++view
   form.hidden=!run?.result||run.done
-  if(!form.hidden)$('Result').textContent=tr('Turun   ','Your run   ')+stamp(run.result)+(run.hits?'   (+'+run.hits*2+tr(' sn dahil)',' s included)'):'')
+  if(!form.hidden)$('Result').textContent=tr('Turun   ','Your run   ')+stamp(run.result)+(run.hits||run.points?'   ('+[run.hits&&tr('temas +','contact +')+run.hits*2+tr(' sn',' s'),run.points&&tr('makas −','near miss −')+(run.points/500).toFixed(1)+tr(' sn',' s')].filter(Boolean).join(', ')+')':'')
   submit.disabled=!!run?.saving
   dialog.showModal()
   message(tr('Sıralama yükleniyor…','Loading leaderboard…'))
@@ -73,7 +73,7 @@
   const finish=d>=6400
   if(passes?.points){
    const chain=!finish&&lap<passes.until?passes.chain:0
-   paint(combo,chain?tr('MAKAS ×','NEAR MISS ×')+chain:passes.count+tr(' MAKAS',' NEAR MISS'),passes.points+' P')
+   paint(combo,chain?tr('MAKAS ×','NEAR MISS ×')+chain:passes.count+tr(' MAKAS',' NEAR MISS'),passes.points+' P  ·  −'+(passes.points/500).toFixed(1)+tr(' sn',' s'))
   }
   const leader=r.splits?.length===64
   const ref=leader?r.splits:r.personal
@@ -111,17 +111,16 @@
   progress(d,lap,penalty,passes){
    const r=run
    if(!r||r.sector===4)return
-   const total=Math.floor(lap*100)+penalty*100
+   const points=passes?.points||0,total=Math.floor(lap*100+1e-6)+penalty*100-points/5
    while(r.marks.length<64&&d>=(r.marks.length+1)*100)r.marks.push(total)
    update(r,d,lap,total,passes)
    if(d<(r.sector+1)*1600)return
-   const sector=++r.sector,elapsed=Math.floor(lap*100),hits=penalty/2
+   const sector=++r.sector,elapsed=Math.floor(lap*100+1e-6),hits=penalty/2
    const marks=r.marks.slice(-16)
-   const valid=marks.every((n,i)=>n-(marks[i-1]||0)>=95)
-   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed,hits,marks:valid?marks:[]}):null).catch(()=>{r.failed=true})
+   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed,hits,points,marks}):null).catch(()=>{r.failed=true})
    if(sector===4){
     if(!r.personal||total<r.personal[63])try{localStorage.emirganTrace=JSON.stringify(r.marks)}catch{}
-    r.result=elapsed+hits*200;r.hits=hits
+    r.result=total;r.hits=hits;r.points=points
     cta.textContent=tr('Sıralamaya katıl','Join the leaderboard');cta.hidden=false
    }
   }
