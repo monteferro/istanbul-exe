@@ -16,7 +16,7 @@
   ['#rankTitle','Fastest 10'],['#ranks .eyebrow','ORTAKÖY &nbsp; / &nbsp; EMİRGAN &nbsp; · &nbsp; 6.4 KM'],['#rankFinish','Join the leaderboard'],['#rankForm small','Your nickname and best time are visible to everyone.'],['#ranks>small','Each contact adds 2 s. Your best saved run from this browser is ranked.'],['#rankSend','Save'],
  ]
  const ENT=[['#raceClock','aria-label','Race time including penalties'],['#rankName','placeholder','Nickname'],['#rankName','aria-label','Nickname'],['#rankClose','aria-label','Close']]
- for(const [id,label] of Object.entries({rankOpen:'Leaderboard',radio:'Music (B)',audio:'Engine sound (M)',cockpit:'Cockpit (K)',camera:'Camera (C)',reset:'Restart (R)',full:'Full screen (F)',info:'Controls',musicVolume:'Music volume',engineVolume:'Engine volume'}))
+ for(const [id,label] of Object.entries({rankOpen:'Leaderboard',radio:'Music (B)',audio:'Engine sound (M)',cockpit:'Cockpit (K)',camera:'Camera (C)',reset:'Restart (R)',full:'Full screen (F)',info:'Controls',tubeClose:'Close YouTube',musicVolume:'Music volume',engineVolume:'Engine volume'}))
   for(const at of ['title','aria-label'])if($(id)?.hasAttribute(at))ENT.push(['#'+id,at,label])
  const items=[
   ...EN.flatMap(([q,en])=>[...document.querySelectorAll(q)].map(el=>({tr:el.innerHTML,en,set:v=>el.innerHTML=v}))),
@@ -33,11 +33,11 @@
  const stations=document.querySelectorAll('[data-station]')
  menu.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{language(b.dataset.lang);window.refreshRadio?.();show(1)})
  menu.querySelectorAll('[data-pick]').forEach((b,i)=>{
-  b.querySelector('small').textContent=stations[i].dataset.title
+  b.querySelector('small').textContent=stations[i].dataset.ytTitle||stations[i].dataset.title
   b.onclick=()=>{menu.hidden=true;b.blur();api.station=i;window.pickStation?.(i)}
  })
  $('menuBack').onclick=()=>show(0)
- $('openMenu').onclick=()=>{$('details').close();$('reset').click();show(0)}
+ $('openMenu').onclick=()=>{window.pauseRadio?.();$('details').close();$('reset').click();show(0)}
  // While the menu is open, keys only move between its buttons.
  window.addEventListener('keydown',e=>{
   if(!api.open)return
