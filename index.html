@@ -50,7 +50,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 @media(pointer:coarse),(max-width:730px){
  #touch{display:flex;position:fixed;bottom:3vh;justify-content:space-between;left:4vw;right:4vw}#touch button{width:56px;height:56px;background-color:#06122588;font-size:16px}#touch div{display:flex;gap:10px}
  #promptDrive,.moving #keys{display:none}#caption,#gps{bottom:calc(6vh + 54px)}#dial{width:135px;bottom:calc(4vh + 52px)}#speed{font-size:44px}#gear{font-size:12px}#unit{font-size:8px}#readout{font-size:7px;bottom:2%}
- header{top:3%}nav{gap:5px}nav button{width:32px;height:32px;padding:6px}#reset{display:none}h1{font-size:25px}.eyebrow,#gps{letter-spacing:1.3px;font-size:9px}.route{font-size:11px;gap:6px}.route i{width:14px}
+ header{top:3%}nav{gap:5px}nav button{width:32px;height:32px;padding:6px}#reset{color:var(--gold);border-color:#ffbb6488}h1{font-size:25px}.eyebrow,#gps{letter-spacing:1.3px;font-size:9px}.route{font-size:11px;gap:6px}.route i{width:14px}
 }
 @media(max-height:500px){#caption,#gps{bottom:85px}#dial{bottom:73px;width:112px}#speed{font-size:31px}#unit{padding-bottom:9px}#readout{display:none}#touch button{width:46px;height:46px}}
 .incar #caption,.incar #dial,.incar #keys,.incar #gps,.incar #promptDrive{display:none}
@@ -82,7 +82,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>#radioPanel #embedSong{display:none}#loading{background:linear-gradient(#06101c88,#06101cdb),url(cover.jpg) center/cover}</style>
-<link rel="stylesheet" href="menu.css?v=rotate1">
+<link rel="stylesheet" href="menu.css?v=wheel1">
 </head><body>
 <div id="veil"></div>
 <div id="hud">
@@ -97,7 +97,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <button id="audio" title="Motor sesi (M)" aria-label="Motor sesi"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
 <button type="button" id="cockpit" title="Kokpit (K)" aria-label="Kokpit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 10q9-3 18 0M5 12l5 2 1 7m2 0 1-7 5-2"/></svg></button>
 <button id="camera" title="Kamera (C)" aria-label="Kamera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
-<button id="reset" title="Başa dön (R)" aria-label="Başa dön"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="reset" title="Başa dön (R)" aria-label="Yeniden başla"><svg viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg><span id="resetLabel">Yeniden başla</span></button>
 <button id="full" title="Tam ekran (F)" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 <button id="info" title="Kontroller" aria-label="Kontroller"><svg viewBox="0 0 24 24"><path d="M12 11v7m0-12v1" stroke-width="2.4"/></svg></button>
 </nav></header>
@@ -127,7 +127,17 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
  <div id="delta" hidden><span></span><b></b></div>
  <div id="combo" hidden><span></span><b></b></div>
 </div>
-<div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
+<div id="touch">
+<div id="wheel" role="slider" tabindex="0" aria-label="Direksiyon" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+ <circle cx="50" cy="50" r="44" fill="#05102080" stroke="#07111dee" stroke-width="11"/>
+ <circle cx="50" cy="50" r="44" stroke="#fff9" stroke-width="3"/>
+ <path d="M7 43Q50 32 93 43L92 50Q58 52 55 93H45Q42 52 8 50Z" fill="#243140" stroke="#eee9"/>
+ <circle cx="50" cy="49" r="13" fill="#08131f" stroke="currentColor"/>
+ <path d="M44 6h12" stroke="currentColor" stroke-width="7"/>
+ <path d="M44 52l3-6m2 6 3-6m2 6 3-6" stroke="currentColor" stroke-width="2.5"/>
+</svg>
+</div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
 </div>
 <dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
 <p id="helpDrive">WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
@@ -459,7 +469,8 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <ol id="rankList"></ol>
  <small>Her temas +2 sn, her 100 makas puanı −0,2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="menu.js?v=radio2"></script>
+<script src="wheel.js?v=1"></script>
+<script src="menu.js?v=wheel1"></script>
 <script src="ranks.js?v=makas1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=makas1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=wheel1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
