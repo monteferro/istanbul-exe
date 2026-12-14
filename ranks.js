@@ -62,19 +62,65 @@
    if(run===r)message(e.message==='split'||e.message==='409'?'Tur doğrulanamadı. Yeni bir tur dene.':'Kayıt yapılamadı. Bağlantını kontrol edip yeniden dene.')
   }finally{r.saving=false;if(run===r)submit.disabled=false}
  }
+ const delta=document.getElementById('delta'),combo=document.getElementById('combo')
+ function paint(el,label,value,style=''){
+  if(el.firstElementChild.textContent!==label)el.firstElementChild.textContent=label
+  if(el.lastElementChild.textContent!==value)el.lastElementChild.textContent=value
+  if(el.className!==style)el.className=style
+  if(el.hidden)el.hidden=false
+ }
+ function update(r,d,lap,total,passes){
+  const finish=d>=6400
+  if(passes?.points){
+   const chain=!finish&&lap<passes.until?passes.chain:0
+   paint(combo,chain?'MAKAS ×'+chain:passes.count+' MAKAS',passes.points+' P')
+  }
+  const leader=r.splits?.length===64
+  const ref=leader?r.splits:r.personal
+  if(!ref&&!r.target)return
+  let target,label
+  if(finish&&r.target){
+   target=r.target;label='LİDER'
+  }else if(ref){
+   const x=Math.min(64,d/100),i=Math.min(63,Math.floor(x))
+   if(i===0&&!finish)return
+   const prev=ref[i-1]||0
+   target=prev+(ref[i]-prev)*(x-i)
+   label=leader?'LİDER':'REKORUM'
+  }else{
+   // Old records have only a finish time. Approximate the launch, then cruise.
+   if(d<400)return
+   const launch=8.5*(1-Math.exp(-d/325))
+   target=100*launch+(r.target-850)*d/6400
+   label='LİDER ≈'
+  }
+  const gap=total-Math.round(target)
+  paint(delta,label,(gap<0?'−':'+')+(Math.abs(gap)/100).toFixed(2)+' sn',gap<0?'ahead':gap>0?'behind':'')
+ }
  window.bosphorusRanks={
   get open(){return dialog.open},
-  reset(){run=null;cta.hidden=true;dialog.close();++view},
+  reset(){run=null;cta.hidden=delta.hidden=combo.hidden=true;dialog.close();++view},
   start(){
-   const r=run={sector:0}
-   r.queue=api('start').then(data=>{r.token=data.token}).catch(()=>{r.failed=true})
+   const r=run={sector:0,marks:[]}
+   try{
+    const best=JSON.parse(localStorage.emirganTrace)
+    if(Array.isArray(best)&&best.length===64&&best.every(Number.isSafeInteger))r.personal=best
+   }catch{}
+   r.queue=api('start').then(({token,target,splits})=>Object.assign(r,{token,target,splits})).catch(()=>{r.failed=true})
   },
-  progress(d,lap,penalty){
+  progress(d,lap,penalty,passes){
    const r=run
-   if(!r||r.sector===4||d<(r.sector+1)*1600)return
+   if(!r||r.sector===4)return
+   const total=Math.floor(lap*100)+penalty*100
+   while(r.marks.length<64&&d>=(r.marks.length+1)*100)r.marks.push(total)
+   update(r,d,lap,total,passes)
+   if(d<(r.sector+1)*1600)return
    const sector=++r.sector,elapsed=Math.floor(lap*100),hits=penalty/2
-   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed,hits}):null).catch(()=>{r.failed=true})
+   const marks=r.marks.slice(-16)
+   const valid=marks.every((n,i)=>n-(marks[i-1]||0)>=95)
+   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed,hits,marks:valid?marks:[]}):null).catch(()=>{r.failed=true})
    if(sector===4){
+    if(!r.personal||total<r.personal[63])try{localStorage.emirganTrace=JSON.stringify(r.marks)}catch{}
     r.result=elapsed+hits*200;r.hits=hits
     cta.textContent='Sıralamaya katıl';cta.hidden=false
    }

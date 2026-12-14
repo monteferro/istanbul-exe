@@ -113,10 +113,16 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <div id="keys">A D &nbsp; Yön &nbsp; · &nbsp; S &nbsp; Fren &nbsp; · &nbsp; K &nbsp; Kokpit &nbsp; · &nbsp; C &nbsp; Kamera &nbsp; · &nbsp; H &nbsp; Gizle</div>
 <div id="dial"><svg id="scale" viewBox="0 0 248 200"></svg><div id="gear">N</div><div id="speed">0</div><div id="unit">KM/H</div><div id="readout"></div></div>
 <div id="progress"></div><div id="notice"></div>
+<div id="raceStats">
+ <div id="delta" hidden><span></span><b></b></div>
+ <div id="combo" hidden><span></span><b></b></div>
+</div>
 <div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
 </div>
 <dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
 <p>WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
+<p><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Makas puanı sıralama süreni değiştirmez.</p>
+<p><b>Fark</b> · Yeşil eksi önde, kırmızı artı geride olduğunu gösterir. Liderin 100 metrelik ara süreleri yoksa kendi rekorunla kıyaslanırsın. İlk turda ≈ işareti tahmini lider temposunu gösterir. Finişte liderle gerçek farkı görürsün.</p>
 <p><b>B</b> Müzik &nbsp; · &nbsp; <b>K</b> Kokpit &nbsp; · &nbsp; <b>C</b> Kamera &nbsp; · &nbsp; <b>H</b> Arayüz &nbsp; · &nbsp; <b>M</b> Motor sesi<br><b>F</b> Tam ekran &nbsp; · &nbsp; <b>R</b> Yeniden başlat<br><b>V</b> Dururken gaz ver. Oyun kolunda sol çubukla yön ver, sağ tetikle hızlan, sol tetikle frenle.<br>Ses ilk gazda açılır. M ile kapatabilirsin.<br>Dururken kamerayı sürükleyebilirsin.</p>
 <button style="width:auto;border-radius:7px;padding:9px" id="restart">Başa dön</button>
 <small>Ölçeklenmiş sahil rotası<br><a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · © OpenMapTiles · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">ODbL</a><br>Tilezen · Copernicus EU-DEM · NASA SRTM<br>Ferrari 458 Italia · <a href="https://threejs.org/examples/webgl_materials_car.html" target="_blank" rel="noopener">vicent091036</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>Malzeme, ışık ve plaka uyarlaması<br>Asphalt 02 · Rob Tuytel / Poly Haven<br>Goodwood 2010 · Edvvc · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ferrari_458_Italia.ogg">458 Italia</a> + <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ferrari_F430_(2010).ogg">F430 GT</a><br><a target="_blank" rel="noopener" href="https://github.com/ssabeeth/v8-engine-explorer">ssabeeth</a> ses döngüleri ve uyarlanan motor sesi <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></dialog>
@@ -415,7 +421,7 @@ Ferrari 458 Italia mesh by vicent091036 from https://threejs.org/examples/webgl_
 Asphalt 02 by Rob Tuytel via Poly Haven (CC0). See ../night/art.md for the scene art.
 Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and node v4/capture.cjs to check behavior.
  -->
-<link rel="stylesheet" href="ranks.css">
+<link rel="stylesheet" href="ranks.css?v=split1">
 <button id="rankFinish" hidden>Sıralamaya katıl</button>
 <dialog id="ranks" aria-labelledby="rankTitle">
  <button id="rankClose" aria-label="Kapat">×</button>
@@ -431,6 +437,6 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <ol id="rankList"></ol>
  <small>Her temas +2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="ranks.js"></script>
+<script src="ranks.js?v=split1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=traffic2" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=split1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>

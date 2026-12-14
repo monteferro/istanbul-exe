@@ -20,3 +20,14 @@
 #ranks small{font-size:12px}
 @media(max-width:410px){nav #full{display:none}}
 @media(max-width:350px){nav{gap:1px}nav button{width:26px;height:26px}.brand{font-size:13px}}
+#raceStats{position:fixed;top:calc(5% + 53px);left:50%;transform:translateX(-50%);display:flex;flex-direction:row;align-items:center;gap:12px;pointer-events:none}
+#raceStats [hidden],#raceStats>:empty{display:none}
+#raceStats>div{display:flex;align-items:baseline;gap:6px;padding:4px 9px;background:#08121fcc;border:1px solid #ffffff1f;border-radius:8px;box-shadow:0 4px 16px #0006;white-space:nowrap}
+#raceStats span{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold,#ffbb64);line-height:1}
+#raceStats b{font-size:15px;font-weight:800;font-style:italic;font-variant-numeric:tabular-nums;color:#fff;line-height:1}
+#delta.ahead b{color:#5ff2c4}#delta.behind b{color:#ff7a6b}#combo b{color:var(--gold,#ffbb64)}
+#details{max-height:88dvh;overflow:auto;touch-action:pan-y}
+#raceStats{z-index:1}
+@media(min-height:501px) and (max-height:650px){#notice{top:23%}}
+@media(max-width:820px){#raceStats{top:calc(3% + 42px);left:4.2vw;transform:none;gap:8px}#raceStats>div{padding:3px 7px;gap:4px}#raceStats b{font-size:13px}#raceStats span{font-size:8px;letter-spacing:.6px}}
+@media(max-height:500px){#raceStats{top:auto;bottom:66px;left:4.2vw;transform:none}#gps{transform:translateY(-36px)}}
