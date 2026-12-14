@@ -82,6 +82,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>#radioPanel #embedSong{display:none}#loading{background:linear-gradient(#06101c88,#06101cdb),url(cover.jpg) center/cover}</style>
+<link rel="stylesheet" href="menu.css">
 </head><body>
 <div id="veil"></div>
 <div id="hud">
@@ -102,25 +103,22 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 </nav></header>
 <section id="radioPanel" hidden>
 <div class="eyebrow">Boğaz FM</div>
-<div id="song">Kırmızı Hat</div>
-<small id="songType">TR pop edit · 126 BPM</small>
+<div id="song"></div>
+<small id="songType"></small>
 <button id="playSong">Çal</button>
 <div id="stations">
-<button type="button" data-station="0">Kırmızı Hat<small>TR POP EDIT</small></button>
-<button type="button" data-station="1">Gece Vardiyası<small>DARK SYNTH</small></button>
-<button type="button" data-station="2">Kıyı Frekansı<small>RETRO</small></button>
+<button type="button" data-station="0" data-src="music/vardiya.mp3" data-title="Gece Vardiyası" data-info="102 BPM"><span data-name="synth">Synthwave</span><small>Gece Vardiyası</small></button>
+<button type="button" data-station="1" data-src="music/kirmizi.mp3" data-title="Kırmızı Hat" data-info="126 BPM"><span data-name="pop">Türkçe Pop</span><small>Kırmızı Hat</small></button>
 </div>
-<label>Müzik<input aria-label="Müzik düzeyi" id="musicVolume" type="range" min="0" max="100" value="61"></label>
-<label>Motor<input aria-label="Motor düzeyi" id="engineVolume" type="range" min="0" max="100" value="40"></label>
-<a id="nightcall" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0U0ldCRmgCqhVvD6ksG63j?utm_source=openai&amp;utm_medium=chatgpt&amp;go=1&amp;nap_web=1">Kavinsky · Nightcall <span>Spotify ↗</span></a>
-<a id="bengu" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=jlveTkxY8d8">Bengü · Ağla Kalbim <span>YouTube ↗</span></a>
+<label><span id="musicLabel">Müzik</span><input aria-label="Müzik düzeyi" id="musicVolume" type="range" min="0" max="100" value="61"></label>
+<label><span id="engineLabel">Motor</span><input aria-label="Motor düzeyi" id="engineVolume" type="range" min="0" max="100" value="40"></label>
 <button id="selectSong">Cihazdan şarkı seç <span>＋</span></button>
 <button id="embedSong" hidden>Şarkıyı oyuna göm ve indir <span>↓</span></button>
-<button id="defaultSong" hidden>Kıyı Frekansı’na dön</button>
+<button id="defaultSong" hidden>Boğaz FM’e dön</button>
 </section>
 <a class="mapCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</a>
 <div id="caption"><div class="eyebrow">04 &nbsp; / &nbsp; BOSPHORUS GT</div><h1>Boğaz Gecesi</h1><div class="route">Ortaköy <i></i> Emirgan &nbsp; · &nbsp; 6,4 km</div></div>
-<button id="promptDrive"><kbd>W</kbd> Başla &nbsp; <span id="rev"><kbd>V</kbd> Gaz ver</span></button>
+<button id="promptDrive"><kbd>W</kbd> <span id="goText">Başla</span> &nbsp; <span id="rev"><kbd>V</kbd> <span id="revText">Gaz ver</span></span></button>
 <div id="gps"><div class="eyebrow" id="area">Ortaköy</div><span id="distance"></span></div>
 <div id="keys">A D &nbsp; Yön &nbsp; · &nbsp; S &nbsp; Fren &nbsp; · &nbsp; K &nbsp; Kokpit &nbsp; · &nbsp; C &nbsp; Kamera &nbsp; · &nbsp; H &nbsp; Gizle</div>
 <div id="dial"><svg id="scale" viewBox="0 0 248 200"></svg><div id="gear">N</div><div id="speed">0</div><div id="unit">KM/H</div><div id="readout"></div></div>
@@ -132,12 +130,18 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
 </div>
 <dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
-<p>WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
-<p><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Makas puanı sıralama süreni değiştirmez.</p>
-<p><b>Fark</b> · Yeşil eksi önde, kırmızı artı geride olduğunu gösterir. Liderin 100 metrelik ara süreleri yoksa kendi rekorunla kıyaslanırsın. İlk turda ≈ işareti tahmini lider temposunu gösterir. Finişte liderle gerçek farkı görürsün.</p>
-<p><b>B</b> Müzik &nbsp; · &nbsp; <b>K</b> Kokpit &nbsp; · &nbsp; <b>C</b> Kamera &nbsp; · &nbsp; <b>H</b> Arayüz &nbsp; · &nbsp; <b>M</b> Motor sesi<br><b>F</b> Tam ekran &nbsp; · &nbsp; <b>R</b> Yeniden başlat<br><b>V</b> Dururken gaz ver. Oyun kolunda sol çubukla yön ver, sağ tetikle hızlan, sol tetikle frenle.<br>Ses ilk gazda açılır. M ile kapatabilirsin.<br>Dururken kamerayı sürükleyebilirsin.</p>
-<button style="width:auto;border-radius:7px;padding:9px" id="restart">Başa dön</button>
+<p id="helpDrive">WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
+<p id="helpPass"><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Makas puanı sıralama süreni değiştirmez.</p>
+<p id="helpGap"><b>Fark</b> · Yeşil eksi önde, kırmızı artı geride olduğunu gösterir. Liderin 100 metrelik ara süreleri yoksa kendi rekorunla kıyaslanırsın. İlk turda ≈ işareti tahmini lider temposunu gösterir. Finişte liderle gerçek farkı görürsün.</p>
+<p id="helpKeys"><b>B</b> Müzik &nbsp; · &nbsp; <b>K</b> Kokpit &nbsp; · &nbsp; <b>C</b> Kamera &nbsp; · &nbsp; <b>H</b> Arayüz &nbsp; · &nbsp; <b>M</b> Motor sesi<br><b>F</b> Tam ekran &nbsp; · &nbsp; <b>R</b> Yeniden başlat<br><b>V</b> Dururken gaz ver. Oyun kolunda sol çubukla yön ver, sağ tetikle hızlan, sol tetikle frenle.<br>Ses ilk gazda açılır. M ile kapatabilirsin.<br>Dururken kamerayı sürükleyebilirsin.</p>
+<button style="width:auto;border-radius:7px;padding:9px" id="restart">Başa dön</button> <button style="width:auto;border-radius:7px;padding:9px;margin-right:8px" id="openMenu">Dil ve müzik</button>
 <small>Ölçeklenmiş sahil rotası<br><a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · © OpenMapTiles · <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">ODbL</a><br>Tilezen · Copernicus EU-DEM · NASA SRTM<br>Ferrari 458 Italia · <a href="https://threejs.org/examples/webgl_materials_car.html" target="_blank" rel="noopener">vicent091036</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>Malzeme, ışık ve plaka uyarlaması<br>Asphalt 02 · Rob Tuytel / Poly Haven<br>Goodwood 2010 · Edvvc · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ferrari_458_Italia.ogg">458 Italia</a> + <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ferrari_F430_(2010).ogg">F430 GT</a><br><a target="_blank" rel="noopener" href="https://github.com/ssabeeth/v8-engine-explorer">ssabeeth</a> ses döngüleri ve uyarlanan motor sesi <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></dialog>
+<button id="again"><kbd>R</kbd><span id="againText">Yeniden başla</span></button>
+<div id="menu" role="dialog" aria-modal="true" aria-label="ISTANBUL.EXE">
+<div class="brand">ISTANBUL<em>.EXE</em></div>
+<div class="step" id="menuLang"><h2>Dil / Language</h2><div class="picks"><button class="pick" data-lang="tr">Türkçe</button><button class="pick" data-lang="en">English</button></div></div>
+<div class="step" id="menuMusic" hidden><h2>Müziğini seç</h2><div class="picks"><button class="pick" data-pick="0"><span data-name="synth">Synthwave</span><small></small></button><button class="pick" data-pick="1"><span data-name="pop">Türkçe Pop</span><small></small></button></div><button id="menuBack">‹ Dil</button></div>
+</div>
 <div id="loading"><div class="brand">ISTANBUL<em>.EXE</em></div><i></i><small id="loadtext">Boğaz Gecesi</small></div>
 <!-- The MIT License
 
@@ -415,8 +419,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org>
 
 # Istanbul Bosphorus GT
-Kıyı Frekansı - original synthwave loop composed for this game. See score.py.
-The Spotify link opens an external track. No Spotify recording is bundled.
+Boğaz FM · Gece Vardiyası, Kırmızı Hat - original instrumentals made for this game. See v4/mix/produce.py.
 The map data in city.json is a scaled adaptation of OpenFreeMap vector tiles (20261122_124456_pt) at zoom 14, © OpenMapTiles https://openmaptiles.org/ © OpenStreetMap contributors https://www.openstreetmap.org/copyright. The adapted database is available under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ and embedded in this game.
 Terrain sampled from Tilezen / Mapzen Terrarium zoom 12 https://registry.opendata.aws/terrain-tiles/ . Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global elevation data courtesy of NASA, NGA and USGS (SRTM). https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 The Emirgan extension reuses mirrored terrain and shoreline buildings.
@@ -449,6 +452,7 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <ol id="rankList"></ol>
  <small>Her temas +2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="ranks.js?v=split1"></script>
+<script src="menu.js?v=1"></script>
+<script src="ranks.js?v=menu1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=fm2" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=menu1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
