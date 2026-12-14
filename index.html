@@ -65,6 +65,12 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 .mapCredit{position:fixed;bottom:5px;left:8px;font-size:9px;color:#daddec9e;text-decoration:none}
 @media(max-width:540px){.brand{font-size:15px}nav{gap:3px}nav button{height:29px;width:29px}#radioPanel{max-height:62vh;overflow:auto}}
 @media(max-width:360px){nav #full{display:none}}
+#radioPanel{max-height:78dvh;overflow:auto;touch-action:pan-y}
+#stations{display:grid;gap:8px;margin-top:12px}
+#radioPanel #stations button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:auto;min-height:38px;padding:8px 12px;border-radius:7px;text-align:left;margin:0}
+#stations button small{color:#b9c4d0;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap}
+#stations button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#ffbb6424}
+#stations button[aria-pressed=true] small{color:var(--gold)}
 </style>
 <meta name="description" content="Ortaköy’den Emirgan’a 6,4 km gece sürüşü. Klavyeyle veya dokunarak oyna.">
 <meta property="og:title" content="ISTANBUL.EXE — Boğaz Gecesi">
@@ -96,12 +102,18 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 </nav></header>
 <section id="radioPanel" hidden>
 <div class="eyebrow">Boğaz FM</div>
-<div id="song">Kıyı Frekansı</div>
-<small id="songType">Orijinal synthwave · Çevrimdışı</small>
+<div id="song">Kırmızı Hat</div>
+<small id="songType">TR pop edit · 126 BPM</small>
 <button id="playSong">Çal</button>
-<label>Müzik<input aria-label="Müzik düzeyi" id="musicVolume" type="range" min="0" max="100" value="47"></label>
-<label>Motor<input aria-label="Motor düzeyi" id="engineVolume" type="range" min="0" max="100" value="64"></label>
+<div id="stations">
+<button type="button" data-station="0">Kırmızı Hat<small>TR POP EDIT</small></button>
+<button type="button" data-station="1">Gece Vardiyası<small>DARK SYNTH</small></button>
+<button type="button" data-station="2">Kıyı Frekansı<small>RETRO</small></button>
+</div>
+<label>Müzik<input aria-label="Müzik düzeyi" id="musicVolume" type="range" min="0" max="100" value="61"></label>
+<label>Motor<input aria-label="Motor düzeyi" id="engineVolume" type="range" min="0" max="100" value="40"></label>
 <a id="nightcall" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/0U0ldCRmgCqhVvD6ksG63j?utm_source=openai&amp;utm_medium=chatgpt&amp;go=1&amp;nap_web=1">Kavinsky · Nightcall <span>Spotify ↗</span></a>
+<a id="bengu" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=jlveTkxY8d8">Bengü · Ağla Kalbim <span>YouTube ↗</span></a>
 <button id="selectSong">Cihazdan şarkı seç <span>＋</span></button>
 <button id="embedSong" hidden>Şarkıyı oyuna göm ve indir <span>↓</span></button>
 <button id="defaultSong" hidden>Kıyı Frekansı’na dön</button>
@@ -439,4 +451,4 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
 </dialog>
 <script src="ranks.js?v=split1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=split1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=fm2" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
