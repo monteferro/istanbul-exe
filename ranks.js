@@ -32,7 +32,7 @@
  async function open(){
   const seq=++view
   form.hidden=!run?.result||run.done
-  if(!form.hidden)$('Result').textContent=tr('Turun   ','Your run   ')+stamp(run.result)+(run.hits||run.points?'   ('+[run.hits&&tr('temas +','contact +')+run.hits*2+tr(' sn',' s'),run.points&&tr('makas −','near miss −')+(run.points/500).toFixed(1)+tr(' sn',' s')].filter(Boolean).join(', ')+')':'')
+  if(!form.hidden)$('Result').textContent=tr('Turun   ','Your run   ')+stamp(run.result)+(run.hits||run.passed?'   ('+[run.hits&&tr('temas +','contact +')+run.hits*2+tr(' sn',' s'),run.passed&&run.passed+tr(' makas',' near misses')].filter(Boolean).join(', ')+')':'')
   submit.disabled=!!run?.saving
   dialog.showModal()
   message(tr('Sıralama yükleniyor…','Loading leaderboard…'))
@@ -69,11 +69,13 @@
   if(el.className!==style)el.className=style
   if(el.hidden)el.hidden=false
  }
- function update(r,d,lap,total,passes){
+ function update(r,d,lap,total,passes,nitro){
   const finish=d>=6400
-  if(passes?.points){
-   const chain=!finish&&lap<passes.until?passes.chain:0
-   paint(combo,chain?tr('MAKAS ×','NEAR MISS ×')+chain:passes.count+tr(' MAKAS',' NEAR MISS'),passes.points+' P  ·  −'+(passes.points/500).toFixed(1)+tr(' sn',' s'))
+  if(passes?.count){
+   const chain=lap<passes.until?passes.chain:0,percent=n=>tr('%'+n,n+'%')
+   if(finish)paint(combo,tr('MAKAS','NEAR MISSES'),String(passes.count))
+   else if(chain&&!nitro.on)paint(combo,tr('MAKAS ×','NEAR MISS ×')+chain,'+'+percent(chain*10)+' nitro')
+   else paint(combo,tr('NİTRO','NITRO'),percent(Math.ceil(nitro.tank*100)),nitro.on?'boost':'tank')
   }
   const leader=r.splits?.length===64
   const ref=leader?r.splits:r.personal
@@ -97,30 +99,45 @@
   const gap=total-Math.round(target)
   paint(delta,label,(gap<0?'−':'+')+(Math.abs(gap)/100).toFixed(2)+tr(' sn',' s'),gap<0?'ahead':gap>0?'behind':'')
  }
+ // Where the leader (or your best) was at this much ranked time; it rolls on past the finish.
+ function pace(ref,t){
+  let i=0,prev=0
+  while(i<64&&ref[i]<=t){prev=Math.max(prev,ref[i]);i++}
+  if(!i)return 100*(Math.max(0,t)/ref[0])**1.7
+  if(i===64)return 6400+Math.min(400,(t-ref[63])*.55)
+  return 100*(i+(t-prev)/(ref[i]-prev))
+ }
  window.bosphorusRanks={
   get open(){return dialog.open},
   reset(){run=null;cta.hidden=delta.hidden=combo.hidden=true;dialog.close();++view},
+  ghost(dt=0){
+   const r=run,leader=r?.splits?.length===64,ref=leader?r.splits:r?.personal
+   if(!ref||r.total==null)return null
+   r.total+=dt*100
+   return {d:pace(ref,r.total),leader,label:leader?tr('LİDER','LEADER'):tr('REKORUM','MY BEST')}
+  },
   start(){
    const r=run={sector:0,marks:[]}
    try{
-    const best=JSON.parse(localStorage.emirganTrace)
+    const best=JSON.parse(localStorage.emirganNitroTrace)
     if(Array.isArray(best)&&best.length===64&&best.every(Number.isSafeInteger))r.personal=best
    }catch{}
    r.queue=api('start').then(({token,target,splits})=>Object.assign(r,{token,target,splits})).catch(()=>{r.failed=true})
   },
-  progress(d,lap,penalty,passes){
+  progress(d,lap,penalty,passes,nitro){
    const r=run
    if(!r||r.sector===4)return
-   const points=passes?.points||0,total=Math.floor(lap*100+1e-6)+penalty*100-points/5
+   const total=Math.floor(lap*100+1e-6)+penalty*100
+   r.total=total
    while(r.marks.length<64&&d>=(r.marks.length+1)*100)r.marks.push(total)
-   update(r,d,lap,total,passes)
+   update(r,d,lap,total,passes,nitro)
    if(d<(r.sector+1)*1600)return
    const sector=++r.sector,elapsed=Math.floor(lap*100+1e-6),hits=penalty/2
    const marks=r.marks.slice(-16)
-   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed,hits,points,marks}):null).catch(()=>{r.failed=true})
+   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed,hits,marks}):null).catch(()=>{r.failed=true})
    if(sector===4){
-    if(!r.personal||total<r.personal[63])try{localStorage.emirganTrace=JSON.stringify(r.marks)}catch{}
-    r.result=total;r.hits=hits;r.points=points
+    if(!r.personal||total<r.personal[63])try{localStorage.emirganNitroTrace=JSON.stringify(r.marks)}catch{}
+    r.result=total;r.hits=hits;r.passed=passes?.count||0
     cta.textContent=tr('Sıralamaya katıl','Join the leaderboard');cta.hidden=false
    }
   }

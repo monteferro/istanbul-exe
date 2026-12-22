@@ -91,7 +91,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>#radioPanel #embedSong{display:none}#loading{background:linear-gradient(#06101c88,#06101cdb),url(cover.jpg) center/cover}</style>
-<link rel="stylesheet" href="menu.css?v=arrows2">
+<link rel="stylesheet" href="menu.css?v=nitro1">
 </head><body>
 <div id="veil"></div>
 <div id="hud">
@@ -129,18 +129,19 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <div id="caption"><div class="eyebrow">04 &nbsp; / &nbsp; BOSPHORUS GT</div><h1>Boğaz Gecesi</h1><div class="route">Ortaköy <i></i> Emirgan &nbsp; · &nbsp; 6,4 km</div></div>
 <button id="promptDrive"><kbd>W</kbd> <span id="goText">Başla</span> &nbsp; <span id="rev"><kbd>V</kbd> <span id="revText">Gaz ver</span></span></button>
 <div id="gps"><div class="eyebrow" id="area">Ortaköy</div><span id="distance"></span></div>
-<div id="keys">A D &nbsp; Yön &nbsp; · &nbsp; S &nbsp; Fren &nbsp; · &nbsp; K &nbsp; Kokpit &nbsp; · &nbsp; C &nbsp; Kamera &nbsp; · &nbsp; H &nbsp; Gizle</div>
+<div id="keys">A D &nbsp; Yön &nbsp; · &nbsp; S &nbsp; Fren &nbsp; · &nbsp; Boşluk &nbsp; Nitro &nbsp; · &nbsp; K &nbsp; Kokpit &nbsp; · &nbsp; C &nbsp; Kamera &nbsp; · &nbsp; H &nbsp; Gizle</div>
 <div id="dial"><svg id="scale" viewBox="0 0 248 200"></svg><div id="gear">N</div><div id="speed">0</div><div id="unit">KM/H</div><div id="readout"></div></div>
 <div id="progress"></div><div id="notice"></div>
 <div id="raceStats">
  <div id="delta" hidden><span></span><b></b></div>
  <div id="combo" hidden><span></span><b></b></div>
 </div>
-<div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
+<div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="n" id="nitro" aria-label="Nitro">N</button><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
 </div>
 <dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
 <p id="helpDrive">WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
-<p id="helpPass"><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Her 100 puan sürenden 0,2 saniye siler.</p>
+<p id="helpPass"><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Her 100 puan nitro deponun %10’unu doldurur.</p>
+<p id="helpNitro"><b>Nitro</b> · Boşluk tuşuna (telefonda N düğmesine, oyun kolunda A’ya) basılı tut. Dolu depo 3 saniye iter ve hız sınırını 320’den 360 km/sa’e çıkarır. Fren yaparken veya öndeki araca takılınca çalışmaz.</p>
 <p id="helpGap"><b>Fark</b> · Yeşil eksi önde, kırmızı artı geride olduğunu gösterir. Liderin 100 metrelik ara süreleri yoksa kendi rekorunla kıyaslanırsın. İlk turda ≈ işareti tahmini lider temposunu gösterir. Finişte liderle gerçek farkı görürsün.</p>
 <p id="helpKeys"><b>B</b> Müzik &nbsp; · &nbsp; <b>K</b> Kokpit &nbsp; · &nbsp; <b>C</b> Kamera &nbsp; · &nbsp; <b>H</b> Arayüz &nbsp; · &nbsp; <b>M</b> Motor sesi<br><b>F</b> Tam ekran &nbsp; · &nbsp; <b>R</b> Yeniden başlat<br><b>V</b> Dururken gaz ver. Oyun kolunda sol çubukla yön ver, sağ tetikle hızlan, sol tetikle frenle.<br>Ses ilk gazda açılır. M ile kapatabilirsin.<br>Dururken kamerayı sürükleyebilirsin.</p>
 <button style="width:auto;border-radius:7px;padding:9px" id="restart">Başa dön</button> <button style="width:auto;border-radius:7px;padding:9px;margin-right:8px" id="openMenu">Dil ve müzik</button>
@@ -156,7 +157,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <div>Telefonunu yana çevir<small lang="en">Rotate your phone to landscape</small></div>
 </div>
 <div class="step" id="menuLang"><h2>Dil / Language</h2><div class="picks"><button class="pick" data-lang="tr">Türkçe</button><button class="pick" data-lang="en">English</button></div></div>
-<div class="step" id="menuMusic" hidden><h2>Müziğini seç</h2><div class="picks"><button class="pick" data-pick="0"><span data-name="synth">Synthwave</span><small></small></button><button class="pick" data-pick="1"><span data-name="pop">Türkçe Pop</span><small></small></button></div><button id="menuBack">‹ Dil</button></div>
+<div class="step" id="menuMusic" hidden><h2>Müziğini seç</h2><div class="picks"><button class="pick" data-pick="0"><span data-name="synth">Synthwave</span><small></small></button><button class="pick" data-pick="1"><span data-name="pop">Türkçe Pop</span><small></small></button></div><button class="back" id="menuBack">‹ Dil</button></div>
 </div>
 <div id="loading"><div class="brand">ISTANBUL<em>.EXE</em></div><i></i><small id="loadtext">Boğaz Gecesi</small></div>
 <!-- The MIT License
@@ -452,7 +453,7 @@ Ferrari 458 Italia mesh by vicent091036 from https://threejs.org/examples/webgl_
 Asphalt 02 by Rob Tuytel via Poly Haven (CC0). See ../night/art.md for the scene art.
 Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and node v4/capture.cjs to check behavior.
  -->
-<link rel="stylesheet" href="ranks.css?v=split1">
+<link rel="stylesheet" href="ranks.css?v=nitro1">
 <button id="rankFinish" hidden>Sıralamaya katıl</button>
 <dialog id="ranks" aria-labelledby="rankTitle">
  <button id="rankClose" aria-label="Kapat">×</button>
@@ -466,9 +467,9 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <p id="rankStatus" role="status"></p>
  <div id="rankMine"></div>
  <ol id="rankList"></ol>
- <small>Her temas +2 sn, her 100 makas puanı −0,2 sn. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
+ <small>Her temas +2 sn. Makaslar süre silmez, nitro doldurur. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="menu.js?v=arrows2"></script>
-<script src="ranks.js?v=makas1"></script>
+<script src="menu.js?v=nitro1"></script>
+<script src="ranks.js?v=nitro1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=arrows2" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=nitro1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>

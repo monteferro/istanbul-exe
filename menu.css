@@ -6,11 +6,11 @@
 #menu .pick{flex-direction:column;gap:7px;width:min(240px,84vw);height:auto;min-height:92px;padding:18px;border-radius:12px;font:italic 900 24px/1.1 Arial;letter-spacing:-.03em;background:#0a1626d9}
 #menu .pick small{font:700 12px/1.35 Arial;letter-spacing:0;color:#b9c4d0}
 #menu .pick:hover,#menu .pick:focus-visible{border-color:var(--gold);color:var(--gold);outline:2px solid var(--gold);outline-offset:2px}
-#menuBack{width:auto;border:0;background:none;margin-top:16px;padding:10px 14px;font-size:14px;color:#c8d2dc}
+#menu .back{width:auto;border:0;background:none;margin-top:16px;padding:10px 14px;font-size:14px;color:#c8d2dc}
 #again{position:fixed;z-index:2;left:50%;transform:translateX(-50%);top:calc(27% + 52px);width:auto;height:44px;border-radius:6px;padding:0 16px;gap:10px;font-size:14px;font-weight:700;background:#08121fe0}
 #again kbd{width:26px;padding:4px 0;font-size:13px}
 @media(pointer:coarse){#again kbd{display:none}}
-@media(max-height:500px){#menu{gap:12px}#menu .pick{min-height:64px;padding:12px}#menu h2{margin-bottom:10px}#menuBack{margin-top:4px}}
+@media(max-height:500px){#menu{gap:12px}#menu .pick{min-height:64px;padding:12px}#menu h2{margin-bottom:10px}#menu .back{margin-top:4px}}
 /* YouTube asks for a visible player of at least 200x200. */
 #tube{position:fixed;z-index:3;left:var(--edge);top:calc(5% + 62px);width:240px;height:200px;background:#000;border-radius:10px;box-shadow:0 8px 30px #000a}
 #tube[hidden]{display:none}#tube>div,#tube iframe{width:100%;height:100%;border:0;border-radius:10px;overflow:hidden;display:block}
@@ -36,3 +36,8 @@
   header nav{width:100%;justify-content:center}
  }
 }
+/* The nitro button carries its own gauge: the ring is the tank. */
+#touch #nitro{position:absolute;right:0;bottom:calc(var(--key-size) + 12px);color:#8fa9b8;border:0;font:italic 900 24px Arial;background:radial-gradient(closest-side,#0a1a2af0 84%,transparent 85%),conic-gradient(#46dcff calc(var(--tank,0)*360deg),#ffffff2b 0)}
+#touch #nitro.ready{color:#46dcff}
+.boost #touch #nitro{color:#fff;box-shadow:0 0 22px #46dcff}
+@media(pointer:coarse),(max-width:730px){#hud #dial{right:calc(4vw + var(--key-size) + 12px)}}
