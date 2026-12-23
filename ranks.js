@@ -32,7 +32,7 @@
  async function open(){
   const seq=++view
   form.hidden=!run?.result||run.done
-  if(!form.hidden)$('Result').textContent=tr('Turun   ','Your run   ')+stamp(run.result)+(run.hits||run.passed?'   ('+[run.hits&&tr('temas +','contact +')+run.hits*2+tr(' sn',' s'),run.passed&&run.passed+tr(' makas',' near misses')].filter(Boolean).join(', ')+')':'')
+  if(!form.hidden)$('Result').textContent=tr('Turun   ','Your run   ')+stamp(run.result)+(run.passed?'   ('+run.passed+tr(' makas',' near misses')+')':'')
   submit.disabled=!!run?.saving
   dialog.showModal()
   message(tr('Sıralama yükleniyor…','Loading leaderboard…'))
@@ -124,20 +124,20 @@
    }catch{}
    r.queue=api('start').then(({token,target,splits})=>Object.assign(r,{token,target,splits})).catch(()=>{r.failed=true})
   },
-  progress(d,lap,penalty,passes,nitro){
+  progress(d,lap,passes,nitro){
    const r=run
    if(!r||r.sector===4)return
-   const total=Math.floor(lap*100+1e-6)+penalty*100
+   const total=Math.floor(lap*100+1e-6)
    r.total=total
    while(r.marks.length<64&&d>=(r.marks.length+1)*100)r.marks.push(total)
    update(r,d,lap,total,passes,nitro)
    if(d<(r.sector+1)*1600)return
-   const sector=++r.sector,elapsed=Math.floor(lap*100+1e-6),hits=penalty/2
+   const sector=++r.sector
    const marks=r.marks.slice(-16)
-   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed,hits,marks}):null).catch(()=>{r.failed=true})
+   r.queue=r.queue.then(()=>r.token&&!r.failed?api('split',{token:r.token,sector,elapsed:total,hits:0,marks}):null).catch(()=>{r.failed=true})
    if(sector===4){
     if(!r.personal||total<r.personal[63])try{localStorage.emirganNitroTrace=JSON.stringify(r.marks)}catch{}
-    r.result=total;r.hits=hits;r.passed=passes?.count||0
+    r.result=total;r.passed=passes?.count||0
     cta.textContent=tr('Sıralamaya katıl','Join the leaderboard');cta.hidden=false
    }
   }

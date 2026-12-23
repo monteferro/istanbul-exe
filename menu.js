@@ -14,9 +14,9 @@
   ['#restart','Restart'],['#openMenu','Language and music'],
   ['#musicLabel','Music'],['#engineLabel','Engine'],['#selectSong','Choose a song from this device <span>＋</span>'],['#defaultSong','Back to Boğaz FM'],
   ['[data-name=pop]','Turkish Pop'],['#menuMusic h2','Pick your soundtrack'],['#menuBack','‹ Language'],
-  ['#rankTitle','Fastest 10'],['#ranks .eyebrow','ORTAKÖY &nbsp; / &nbsp; EMİRGAN &nbsp; · &nbsp; 6.4 KM'],['#rankFinish','Join the leaderboard'],['#rankForm small','Your nickname and best time are visible to everyone.'],['#ranks>small','Each contact adds 2 s. Near misses take no time off; they fill your nitro. Your best saved run from this browser is ranked.'],['#rankSend','Save'],
+  ['#rankTitle','Fastest 10'],['#ranks .eyebrow','ORTAKÖY &nbsp; / &nbsp; EMİRGAN &nbsp; · &nbsp; 6.4 KM'],['#rankFinish','Join the leaderboard'],['#rankForm small','Your nickname and best time are visible to everyone.'],['#ranks>small','Only your driving time counts. A contact slows you down; near misses fill your nitro. Your best saved run from this browser is ranked.'],['#rankSend','Save'],
  ]
- const ENT=[['#raceClock','aria-label','Race time including penalties'],['#rankName','placeholder','Nickname'],['#rankName','aria-label','Nickname'],['#rankClose','aria-label','Close']]
+ const ENT=[['#raceClock','aria-label','Race time'],['#rankName','placeholder','Nickname'],['#rankName','aria-label','Nickname'],['#rankClose','aria-label','Close']]
  for(const [id,label] of Object.entries({rankOpen:'Leaderboard',radio:'Music (B)',audio:'Engine sound (M)',cockpit:'Cockpit (K)',camera:'Camera (C)',reset:'Restart (R)',full:'Full screen (F)',info:'Controls',tubeClose:'Close YouTube',musicVolume:'Music volume',engineVolume:'Engine volume'}))
   for(const at of ['title','aria-label'])if($(id)?.hasAttribute(at))ENT.push(['#'+id,at,label])
  const items=[
