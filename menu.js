@@ -5,7 +5,7 @@
   ['.route','Ortaköy <i></i> Emirgan &nbsp; · &nbsp; 6.4 km'],['#caption h1','Bosphorus Night'],['#details h2','Bosphorus Night'],['#loadtext','Bosphorus Night'],
   ['#goText','Start'],['#revText','Rev'],
   ['#keys','A D &nbsp; Steer &nbsp; · &nbsp; S &nbsp; Brake &nbsp; · &nbsp; Space &nbsp; Nitro &nbsp; · &nbsp; K &nbsp; Cockpit &nbsp; · &nbsp; C &nbsp; Camera &nbsp; · &nbsp; H &nbsp; Hide'],
-  ['#touch [data-key=s]','Brake'],['#touch [data-key=w]','Gas'],['#againText','Restart'],['#resetLabel','Restart'],
+  ['#touch [data-key=s]','Brake'],['#touch [data-key=w]','Gas'],['#againText','Restart'],['#resetLabel','Restart'],['#cardLabel','Share your card'],['#shareGo','Share'],['#shareSave','Download image'],
   ['#helpDrive','Drive with WASD or the arrow keys. Slow down for bends. Hitting the barrier or traffic costs you time.'],
   ['#helpPass','<b>Near miss</b> · Pass a car closely at 100 km/h or more without touching it. Do it again within 4 seconds to raise the multiplier, up to ×5. Every 100 points fills 10% of your nitro tank.'],
   ['#helpNitro','<b>Nitro</b> · Hold Space (the N button on a phone, A on a gamepad). A full tank pushes for 3 seconds and lifts the speed limit from 320 to 360 km/h. It cuts out while you brake or sit behind a car.'],
@@ -17,7 +17,7 @@
   ['#rankTitle','Fastest 10'],['#ranks .eyebrow','ORTAKÖY &nbsp; / &nbsp; EMİRGAN &nbsp; · &nbsp; 6.4 KM'],['#rankFinish','Join the leaderboard'],['#rankForm small','Your nickname and best time are visible to everyone.'],['#ranks>small','Only your driving time counts. A contact slows you down; near misses fill your nitro. Your best saved run from this browser is ranked.'],['#rankSend','Save'],
  ]
  const ENT=[['#raceClock','aria-label','Race time'],['#rankName','placeholder','Nickname'],['#rankName','aria-label','Nickname'],['#rankClose','aria-label','Close']]
- for(const [id,label] of Object.entries({rankOpen:'Leaderboard',radio:'Music (B)',audio:'Engine sound (M)',cockpit:'Cockpit (K)',camera:'Camera (C)',reset:'Restart (R)',full:'Full screen (F)',info:'Controls',tubeClose:'Close YouTube',musicVolume:'Music volume',engineVolume:'Engine volume'}))
+ for(const [id,label] of Object.entries({rankOpen:'Leaderboard',radio:'Music (B)',audio:'Engine sound (M)',cockpit:'Cockpit (K)',camera:'Camera (C)',reset:'Restart (R)',full:'Full screen (F)',info:'Controls',tubeClose:'Close YouTube',card:'Open your run card',shareClose:'Close',musicVolume:'Music volume',engineVolume:'Engine volume'}))
   for(const at of ['title','aria-label'])if($(id)?.hasAttribute(at))ENT.push(['#'+id,at,label])
  const items=[
   ...EN.flatMap(([q,en])=>[...document.querySelectorAll(q)].map(el=>({tr:el.innerHTML,en,set:v=>el.innerHTML=v}))),
