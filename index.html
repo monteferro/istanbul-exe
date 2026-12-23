@@ -91,7 +91,7 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>#radioPanel #embedSong{display:none}#loading{background:linear-gradient(#06101c88,#06101cdb),url(cover.jpg) center/cover}</style>
-<link rel="stylesheet" href="menu.css?v=nitro1">
+<link rel="stylesheet" href="menu.css?v=safak1">
 </head><body>
 <div id="veil"></div>
 <div id="hud">
@@ -136,8 +136,10 @@ dialog::backdrop{background:#03081180}dialog button{float:right}a{color:var(--go
  <div id="delta" hidden><span></span><b></b></div>
  <div id="combo" hidden><span></span><b></b></div>
 </div>
+<button id="card" hidden aria-label="Tur kartını aç"><img id="cardThumb" alt=""><span id="cardLabel">Kartını paylaş</span></button>
 <div id="touch"><div><button data-key="a">❮</button><button data-key="d">❯</button></div><div><button data-key="n" id="nitro" aria-label="Nitro">N</button><button data-key="s">Fren</button><button data-key="w" style="color:var(--gold)">Gaz</button></div></div>
 </div>
+<dialog id="share"><button id="shareClose" aria-label="Kapat">✕</button><canvas id="cardPicture" width="1200" height="630"></canvas><div class="shareRow"><button id="shareGo" hidden>Paylaş</button><button id="shareSave">Resmi indir</button></div><small id="shareNote"></small></dialog>
 <dialog id="details"><button id="close">✕</button><h2>Boğaz Gecesi</h2>
 <p id="helpDrive">WASD / ok tuşları ile sür. Virajlarda hızını azalt. Yol kenarına ve trafiğe temas edersen zaman kaybedersin.</p>
 <p id="helpPass"><b>Makas</b> · 100 km/sa ve üzerinde bir aracı yakınından, temas etmeden geç. 4 saniye içinde tekrar yaparsan çarpan ×5’e kadar artar. Her 100 puan nitro deponun %10’unu doldurur.</p>
@@ -469,7 +471,7 @@ Build with node v4/build.cjs from istanbul-exe. Run node v4/drive-test.mjs and n
  <ol id="rankList"></ol>
  <small>Yalnız sürüş süren sayılır. Temas yavaşlatır, makas nitro doldurur. Bu tarayıcıdaki en iyi kayıtlı turun sıralamaya girer.</small>
 </dialog>
-<script src="menu.js?v=temas1"></script>
+<script src="menu.js?v=safak1"></script>
 <script src="ranks.js?v=temas1"></script>
 <script type="application/json" id="soundtrack">null</script>
-<script id="game" src="drive.js?v=temas1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
+<script id="game" src="drive.js?v=safak1" onerror="document.getElementById('loadtext').textContent='Yükleme başarısız. Sayfayı yenile.'"></script></body></html>
